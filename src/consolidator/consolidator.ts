@@ -532,6 +532,17 @@ export class Consolidator {
             warnings.push(
               `claim(${entity}::${attribute}) 声称 provenance="original" 但 evidenceRef 为空，已自动降级为 derived`,
             )
+          } else if (
+            claimProvenance === 'original' &&
+            update.originTurnId !== undefined &&
+            originVerifier.verifyQuoteSpeaker !== undefined &&
+            originVerifier.verifyQuoteSpeaker(sessionId, update.originTurnId, rawEvidenceRef) === 'assistant' &&
+            originVerifier.verifyToolRef?.(sessionId, update.originTurnId, rawEvidenceRef) !== true
+          ) {
+            claimProvenance = 'derived'
+            warnings.push(
+              `claim(${entity}::${attribute}) 的 evidenceRef 仅命中助手自身发言，已自动降级为 derived`,
+            )
           }
 
           const resolution =

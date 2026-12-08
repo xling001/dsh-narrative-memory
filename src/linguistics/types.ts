@@ -187,12 +187,16 @@ export interface LintIssue {
   readonly field?: string
 }
 
+export type QuoteSpeaker = 'user' | 'assistant'
+
 export interface OriginVerifier {
   hasSession(sessionId: string): boolean
   hasScene?(sessionId: string, sceneId: string): boolean
   hasTurn?(sessionId: string, turnId: string): boolean
   /** Deterministic normalized substring check of quote against raw turn capture (P0-1). */
   verifyQuote?(sessionId: string, turnId: string, quote: string): boolean
+  /** Speaker-aware quote match (`'user'` vs `'assistant'`), preventing assistant self-echo from becoming `original`. */
+  verifyQuoteSpeaker?(sessionId: string, turnId: string, quote: string): QuoteSpeaker | null
   /** Deterministic check of toolRef against recorded tool actions in raw turn capture (P0-1). */
   verifyToolRef?(sessionId: string, turnId: string, toolRef: string): boolean
 }

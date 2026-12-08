@@ -582,8 +582,35 @@ describe('M2 session-store & project-climate', () => {
       turnId: 'turn-4',
       turn: 4,
       userText: '第 4 轮新内容。',
-      assistantText: '继续推进。',
+      assistantText: '记忆里最危险的是没人跟它吵架的那条。',
     })
     expect((await store.getSessionMeta(meta.id)).status).toBe('dirty')
+
+    // Speaker-aware quote check: assistant self-quote MUST downgrade to derived, user quote stays original
+    const selfQuoted = await store.appendScene(meta.id, {
+      turn: 4,
+      turnId: 'turn-4',
+      title: '助手自述不得洗白为 original',
+      body: '助手自己总结了一句金句。',
+      quote: '记忆里最危险的是没人跟它吵架的那条',
+    })
+    expect(selfQuoted.quoteVerified).toBe(false)
+    expect(selfQuoted.provenance).toBe('derived')
+
+    const userQuoted = await store.appendScene(meta.id, {
+      turn: 4,
+      turnId: 'turn-4',
+      title: '用户原话通过校验',
+      body: '用户推进了新内容。',
+      quote: '第 4 轮新内容',
+    })
+    expect(userQuoted.quoteVerified).toBe(true)
+    expect(userQuoted.provenance).toBe('original')
+
+    const verifier = await store.buildOriginVerifier([meta.id])
+    expect(verifier.verifyQuoteSpeaker!(meta.id, 'turn-4', '第 4 轮新内容')).toBe('user')
+    expect(verifier.verifyQuoteSpeaker!(meta.id, 'turn-4', '记忆里最危险的是没人跟它吵架的那条')).toBe(
+      'assistant',
+    )
   })
 })

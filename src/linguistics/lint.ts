@@ -220,12 +220,23 @@ export function lintNarrativeCandidate(input: FormalLintInput): FormalLintResult
           rejected = true
         } else {
           const validTurnIds = uniqueTurnIds.filter((tid) => verifier.hasTurn!(sessionId, tid))
-          // P0-1: Deterministic raw-turn substring verification across all supplied turnIds
-          if (hasQuoteToVerify && verifier.verifyQuote !== undefined) {
-            const matched = validTurnIds.some((tid) =>
-              verifier.verifyQuote!(sessionId, tid, input.quote!),
-            )
-            if (!matched) {
+          // P0-1 & Final Freeze: Deterministic speaker-aware raw-turn substring verification
+          if (hasQuoteToVerify && (verifier.verifyQuoteSpeaker !== undefined || verifier.verifyQuote !== undefined)) {
+            let matchedSpeaker: 'user' | 'assistant' | null = null
+            if (verifier.verifyQuoteSpeaker !== undefined) {
+              for (const tid of validTurnIds) {
+                const sp = verifier.verifyQuoteSpeaker(sessionId, tid, input.quote!)
+                if (sp === 'user') {
+                  matchedSpeaker = 'user'
+                  break
+                }
+                if (sp === 'assistant') matchedSpeaker = 'assistant'
+              }
+            } else if (validTurnIds.some((tid) => verifier.verifyQuote!(sessionId, tid, input.quote!))) {
+              matchedSpeaker = 'user'
+            }
+
+            if (matchedSpeaker === null) {
               hardGates.push(
                 makeHardGate(
                   'QUOTE_NOT_FOUND_IN_RAW_TURN',
@@ -235,6 +246,18 @@ export function lintNarrativeCandidate(input: FormalLintInput): FormalLintResult
               )
               effectiveProvenance = 'derived'
               if (input.provenance === 'original' || input.target === 'verbatim' || input.promotesMemory !== false) {
+                rejected = true
+              }
+            } else if (matchedSpeaker === 'assistant' && input.provenance === 'original') {
+              hardGates.push(
+                makeHardGate(
+                  'QUOTE_NOT_FOUND_IN_RAW_TURN',
+                  `引用仅命中助手自身发言，不得单独作为 original 证据（已降级为 derived）`,
+                  'quote',
+                ),
+              )
+              effectiveProvenance = 'derived'
+              if (input.target === 'verbatim' || input.target === 'habit' || input.target === 'note' || input.target === 'portrait') {
                 rejected = true
               }
             }

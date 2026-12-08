@@ -333,12 +333,15 @@ interface RawTurnLike {
   readonly synthetic?: boolean
 }
 
+function matchRawTurnQuoteSpeaker(turn: RawTurnLike, quote: string): 'user' | 'assistant' | null {
+  if (turn.sealed === true || turn.synthetic === true) return null
+  if (doesQuoteMatchRawText(turn.userText, quote)) return 'user'
+  if (doesQuoteMatchRawText(turn.assistantText, quote)) return 'assistant'
+  return null
+}
+
 function matchRawTurnQuote(turn: RawTurnLike, quote: string): boolean {
-  if (turn.sealed === true || turn.synthetic === true) return false
-  return (
-    doesQuoteMatchRawText(turn.userText, quote) ||
-    doesQuoteMatchRawText(turn.assistantText, quote)
-  )
+  return matchRawTurnQuoteSpeaker(turn, quote) !== null
 }
 
 function matchRawTurnToolRef(turn: RawTurnLike, toolRef: string): boolean {
@@ -906,18 +909,18 @@ export class SessionStore {
       let verifiedTurnId: string | undefined
 
       if (input.quote !== undefined && input.quote.trim().length > 0) {
-        let matched = false
+        let matchedUser = false
         for (const cand of verificationCandidates) {
-          if (matchRawTurnQuote(cand, input.quote)) {
-            matched = true
+          if (matchRawTurnQuoteSpeaker(cand, input.quote) === 'user') {
+            matchedUser = true
             if ('turnId' in cand && typeof cand.turnId === 'string') {
               verifiedTurnId = cand.turnId
             }
             break
           }
         }
-        quoteVerified = matched
-        if (!matched && provenance === 'original') {
+        quoteVerified = matchedUser
+        if (!matchedUser && provenance === 'original') {
           provenance = 'derived'
         }
       } else if (input.toolRef !== undefined && input.toolRef.trim().length > 0) {
@@ -1502,6 +1505,11 @@ export class SessionStore {
         const turn = rawTurnsBySession.get(sessionId)?.get(turnId)
         if (turn === undefined) return false
         return matchRawTurnQuote(turn, quote)
+      },
+      verifyQuoteSpeaker: (sessionId: string, turnId: string, quote: string): 'user' | 'assistant' | null => {
+        const turn = rawTurnsBySession.get(sessionId)?.get(turnId)
+        if (turn === undefined) return null
+        return matchRawTurnQuoteSpeaker(turn, quote)
       },
       verifyToolRef: (sessionId: string, turnId: string, toolRef: string): boolean => {
         const turn = rawTurnsBySession.get(sessionId)?.get(turnId)

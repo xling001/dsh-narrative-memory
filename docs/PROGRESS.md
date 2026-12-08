@@ -15,8 +15,21 @@
 | **Phase 2.7（写作与沉淀节律 + 真机细节收口）** | 4 项 P0 闭环（轮内实时候选校验、轮次/空闲/散场/压缩前自动沉淀 + `narrative_consolidate` + 真实 DSH 压缩事件与 `contextPressure` 对齐、工作页空页脚手架与离散滞后提醒、`lastFlushedTurn` 持久化）+ 4 项 P1 原料质量与自愈（旧会话伪默认自愈、合成摘要隔离 + 多段 assistant 拼接、Markdown 表格/代码围栏安全截断、旧仓记忆幂等 `migrated` 回填） | 已完成（三轮真机验收验证引文实时校验、`claims` 与游标持久化） | `npm run check && npm run build` |
 | **Phase 2.8（全局治理 + 分叉尺子统一 + 事务防半成品）** | 5 项 P0 硬伤闭环（分叉会话真实本场轮次尺子、Horizon 常驻底盘/本季主线双锚点 + 72h 多项目并行保护、`getLatestHumanEditDiff` 排除首导 + `UNBACKED_USER_EDIT_ATTRIBUTION` 硬闸门、`claims` 非字符串安全强转 + Stage B 原子回滚、`pageUpdatedAtTurn` 旧页自愈与分叉免疫滞后计算）+ 2 项 P1 补强（Portrait 禁写项目名告警、「全局叙事风格」对外命名统一）+ P2 只读体检脚本 `scripts/vault-doctor.mjs` | 已完成（第四轮真机验收放行） | `npm run check && npm run build` |
 | **Phase 2.9（Phase 3 前 3 颗防结构债收口螺丝）** | 拒收 `*_status`/`*_state` 瞬时状态栏 claims + `lastVerifiedAt` 预留、空 `evidenceRef` 的 `original` 自动降级 `derived`、`Global/_history/` 整代原子备份与 20 代轮转 | 已完成 | `npm run check && npm run build` |
-| **Phase 2.10（EGM + Deep Research 全景淬炼与瘦身）** | 恢复 KV Cache 字节稳定铁律（撤回中途刷系统提示 + 去预算连坐封杀）、接通正面「一支笔」（`GlobalNarrativeStyle` 取代 5 维滑块并注入前后台、去官僚审查腔）、修复 8 处实锤代码缺陷（Step 3 `motifSources/sources` 错配、`originTurnIds` 原话绕过洞、`slice(0,20)` 失明、0 增量早退、同值 claim 去重、`no_change` 返回 `ok:true`、置顶预设过滤、Portrait 过期行预清洗）、规模化/并发加固（单会话作用域 `buildOriginVerifier`、全要素 Stage B 回滚含 B5、多窗口 map 合并、Windows `rename` 重试、中文 2-gram + `quote` + `claims` 召回、`session/archived` 级联）、剥离一次性旧仓迁移并补齐 `docs/MIGRATION-GUIDE.md` | 已完成（8 测试文件 / 57 用例全绿，文档与代码零漂移） | `npm run check && npm run build` |
-| **Phase 3（朴素 UI + 全局叙事风格设置页 / v2.1）** | DSH 客户端朴素 UI → 2 周实跑盲测 → v2.1 M4 图 + 独立衍生索引层（Derived Navigation Layer）+ 记忆客厅 | 未开始 | — |
+| **Phase 2.10（全景淬炼、瘦身与后端封板）** | 恢复 KV Cache 铁律、接通正面「一支笔」、修复 8 处缺陷与并发加固、剥离旧仓导入器；**封板收尾**：原话校验区分说话人（防助手自述洗白为 `original`）、提示词收口（全局禁收开发进度 + Portrait ≤5 段）、`appendTurn` 同轮手动沉淀不刷脏、旧 `*_status` 自动归档 | **已封板冻结（8 测试文件 / 58 用例全绿，准入 Phase 3 UI）** | `npm run check && npm run build` |
+| **Phase 3（朴素 UI + 全局叙事风格设置页 / v2.1）** | DSH 客户端朴素 UI → 2 周实跑盲测 → v2.1 M4 图 + 独立衍生索引层（Derived Navigation Layer）+ 记忆客厅 | 待开工（后端冻结） | — |
+
+---
+
+## 后端封板声明（2026-12-08 · 进入 Phase 3 前最后收尾）
+
+- **封板收口**：
+  1. 原话校验区分 `user` / `assistant`（[src/session-store/session-store.ts](../src/session-store/session-store.ts)、[src/linguistics/lint.ts](../src/linguistics/lint.ts)、[src/consolidator/consolidator.ts](../src/consolidator/consolidator.ts)）：助手自述不再洗白为 `original`；
+  2. 提示词两句收口（[src/consolidator/prompts.ts](../src/consolidator/prompts.ts)）：Step 1/2/3 明确阶段进度/版本号/短期调试状态不进全局记忆，Portrait 限制 `≤5` 段合并同类项；
+  3. `appendTurn()` 仅在 `record.turn > meta.promotedThroughTurn` 时将 `'promoted'` 退回 `'dirty'`；存量遗留 `*_status` 判断在加载账本时自动归档。
+- **明确不做（防后续翻旧账）**：
+  - 不新增 `originSceneIds` 回源工具或“按条查出处”模型工具（Phase 3 UI 点击查看来源即可，严控工具面）；
+  - 不再扩展代码级属性黑名单，不合并不同工作目录产生的 `project:*` 实体；
+  - 进入 Phase 3 后后端内核正式冻结，仅修真故障（数据损坏/泄露/崩溃），不为模型偶发小瑕疵加新防御机制。
 
 ---
 
