@@ -1,0 +1,62 @@
+{
+  "id": "case-02-anti-apophenia",
+  "title": "防“为凑故事硬造假转折”（反 Apophenia + 连续不必改提醒）",
+  "description": "连续两场平淡常规工程会话（改依赖、补小单测、无情绪波动）。验证 Horizon 合法返回「不必改」、连续 K=5 次不必改仅出 Soft Warning 不强迫写、工程配额封杀 dream 并限制 verbatim/motif、连续无证据转折触发 Soft Warning、短杂问会话到期静默清理不污染 gap/。",
+  "sessions": [
+    {
+      "shortId": "c201aa",
+      "date": "2026-11-01T10:00:00.000Z",
+      "archivedAt": "2026-11-01T11:00:00.000Z",
+      "title": "升级 TypeScript 补丁版本",
+      "projectSlug": "dsh-narrative-memory",
+      "preset": "engineering",
+      "turns": [
+        {
+          "turnId": "c2-s1-t1",
+          "turn": 1,
+          "userText": "把 typescript 升到 5.8.3 跑一下 typecheck",
+          "assistantText": "已升级并确认 tsc --noEmit 通过"
+        },
+        {
+          "turnId": "c2-s1-t2",
+          "turn": 2,
+          "userText": "好的，先这样",
+          "assistantText": "收到"
+        }
+      ]
+    },
+    {
+      "shortId": "c202bb",
+      "date": "2026-11-02T14:00:00.000Z",
+      "archivedAt": "2026-11-02T15:00:00.000Z",
+      "title": "调整 vitest 配置忽略 dist",
+      "projectSlug": "dsh-narrative-memory",
+      "preset": "engineering",
+      "turns": [
+        {
+          "turnId": "c2-s2-t1",
+          "turn": 1,
+          "userText": "vitest.config.ts 只跑 tests/**/*.test.ts",
+          "assistantText": "已更新 include 配置并跑通"
+        }
+      ]
+    }
+  ],
+  "horizonOutcome": {
+    "decision": "no_change",
+    "reason": "连续两场皆为常规工程微调，无认知变化与关系转折，不必改。"
+  },
+  "noChangeStreakThresholdTest": 5,
+  "fabricatedPivotHorizon": {
+    "target": "horizon",
+    "preset": "engineering",
+    "unbackedPivotStreak": 3,
+    "body": "我原以为升级依赖只是小事，然而这一刻突然意识到我们正迎来彻底的范式转折。"
+  },
+  "disallowedEngineeringDream": {
+    "target": "dream",
+    "preset": "engineering",
+    "body": "仿佛编译器的绿灯像远方潮汐一样回应着我的等待，并非实事。"
+  },
+  "pruneCheckDate": "2026-12-07T00:00:00.000Z"
+}

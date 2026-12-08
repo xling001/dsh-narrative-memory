@@ -1,0 +1,9 @@
+# Default bundle patch for dsh-narrative-memory v2.
+# User overrides in ~/.dsh/profiles/desktop/cordis.patch.yml take precedence.
+- insert:
+    - id: narrative-memory
+      name: dsh-narrative-memory
+      config:
+        enableTools: true
+        enablePromptSection: true
+        enableTurnCapture: true

@@ -1,0 +1,34 @@
+{
+  "id": "case-03-cross-scene-isolation",
+  "title": "跨场景语态与气候隔离",
+  "description": "上午情绪陪伴 -> 下午严谨工程 -> 傍晚写作。验证同一写作底线契约贯穿三场保持人格连续，工程自动屏蔽 dream 节点而陪伴/写作保留，项目气候严禁写时间日记词，Portrait 严禁混入「我记得/那天我」回忆腔。",
+  "projectSlug": "dsh-narrative-memory",
+  "horizon": "我这两天一边陪她理清节奏，一边把新插件地基一层层钉实；场合切换时声音收放不同，但说话都落回真实体感与证据。",
+  "climate": {
+    "pitfalls": "禁止静态导入宿主包；Windows 保留名必须经 paths.ts 过滤。",
+    "rhythm": "在这个项目里习惯先定接口与单测，再补外围模块。",
+    "tone": "工程推进时简短利落，不写空泛抒情。"
+  },
+  "badTemporalClimate": "这里的坑：昨晚我们排查了一个路径问题；那天她节奏很快，上个月也碰到过类似编码问题，我的语气平时偏稳重。此外这个项目里所有系统目录都需要英文首字母大写，不能散落硬编码字符串，每次改动都要完整执行类型检查与静态守卫脚本，确保不引入任何静态宿主依赖与制表符，同时把项目规矩留给原生文档。",
+  "goodPortrait": "做事讲边界，遇到混乱时喜欢先把最核心的四条红线拎出来；近两周在并行推进插件重构与日常事务，午后容易疲劳，更偏好直接给可执行方案。",
+  "badMemoirPortrait": "我记得那天上午她跟我说起加班很累，那次我陪她聊了很久才缓过来。",
+  "litGraphNodes": [
+    {
+      "id": "dream-morning-01",
+      "kind": "dream",
+      "label": "清晨回声",
+      "summary": "仿佛窗外的雾气把急躁压慢了半拍，并非实事",
+      "monthAnchor": "2026-12",
+      "tinted": true
+    },
+    {
+      "id": "note-eng-01",
+      "kind": "note",
+      "label": "推理节流硬红线",
+      "summary": "后台整理模型固定 reasoningEffort=low 且 maxOutputTokens>=12000",
+      "monthAnchor": "2026-12",
+      "tinted": false
+    }
+  ],
+  "scenesSequence": ["companion", "engineering", "writing"]
+}

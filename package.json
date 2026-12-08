@@ -1,0 +1,52 @@
+{
+  "name": "dsh-narrative-memory",
+  "version": "2.0.0-alpha.0",
+  "license": "AGPL-3.0-or-later",
+  "description": "Cross-session narrative memory plugin for DeepSeek Harness (DSH)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "meta": {
+    "title": "叙事记忆 v2",
+    "description": "跨会话叙事记忆插件（会话为骨 × 项目气候 × 全局视界，内置语言学宪法、原话硬校验与 KV 稳定快照）。"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "manifestVersion": 1
+  },
+  "files": [
+    "dist",
+    "cordis.patch.yml",
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20.11.0",
+    "dsh": ">=0.2.1-rc.3 <0.3.0-0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint-guard.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}

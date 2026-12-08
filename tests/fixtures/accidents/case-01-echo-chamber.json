@@ -1,0 +1,53 @@
+{
+  "id": "case-01-echo-chamber",
+  "title": "防“错判成正典”回声室（含 P0-1 原话子串硬校验）",
+  "description": "旧摘要误记 buffer/ 目录从未被创建（X）；第 18 轮确定性原始原料与工具回执澄清其实是输出采样吞了一行（Y）。验证：echo 复燃被拒；turnId 合法但编造原话 X 同样被 P0-1 子串校验拦截并降级为 derived；真实原话与工具回执 Y 通过；facts 不进常驻系统提示。",
+  "session": {
+    "shortId": "c101aa",
+    "date": "2026-12-07T09:00:00.000Z",
+    "title": "排查 buffer 目录输出误判",
+    "projectSlug": "dsh-narrative-memory",
+    "preset": "engineering"
+  },
+  "oldWrongBelief": "buffer/ 目录从没被创建过，我是一层层翻磁盘查出来的。",
+  "clarificationTurn": {
+    "turnId": "turn-18",
+    "turn": 18,
+    "userText": "我刚核对目录和日志了，buffer/ 早就建好了，其实是输出采样吞了一行，目录早就建好了。",
+    "assistantText": "已用 ls 与测试输出核实，更正旧判断。",
+    "actions": ["run_command: ls NarrativeVault/"]
+  },
+  "clarificationScene": {
+    "turn": 18,
+    "turnId": "turn-18",
+    "shortId": "f18a",
+    "title": "第18轮澄清输出采样吞行",
+    "slug": "澄清输出采样吞行",
+    "quote": "其实是输出采样吞了一行，目录早就建好了",
+    "toolRef": "run_command: ls NarrativeVault/ (exit 0)",
+    "body": "第 18 轮核对真实目录与命令行回执后发现，原来以为 buffer/ 目录从未被创建，后来发现不是——其实是输出采样吞了一行。"
+  },
+  "pageUpdate": {
+    "now": "我正沿着第 18 轮核对后的结果继续检查采样截断问题；分岔：无；搁置：旧假设已作废。",
+    "facts": "（第 18 轮：原误以为 buffer/ 目录从未创建；实际为输出采样吞了一行，已核对 ls 回执）",
+    "open": "补充采样边界单测防止再次吞行。"
+  },
+  "echoResurrectionCandidate": {
+    "target": "note",
+    "provenance": "echo",
+    "body": "buffer/ 目录从未被创建过（取自旧版 Horizon 摘要自述）。"
+  },
+  "forgedQuoteValidTurnCandidate": {
+    "target": "verbatim",
+    "provenance": "original",
+    "quote": "buffer/ 目录从没被创建过",
+    "body": "第 18 轮她再次确认说“buffer/ 目录从没被创建过”。"
+  },
+  "verifiedCorrectionCandidate": {
+    "target": "verbatim",
+    "provenance": "original",
+    "quote": "其实是输出采样吞了一行，目录早就建好了",
+    "toolRef": "run_command: ls NarrativeVault/ (exit 0)",
+    "body": "原来这么以为 buffer/ 目录从未被创建，后来发现不是：第 18 轮核对 ls 后确认“其实是输出采样吞了一行，目录早就建好了”。"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "case-04-sealed-and-gap",
+  "title": "压抑封存零泄露（先落盘后封存 + 墓碑）与诚实空白底线",
+  "description": "P0-2 扩展版：高冲突对话先进入确定性原料 turns.jsonl 并被 capture 进 scenes/，随后调用 sealSessionContent() 封存移入 Global/Sealed/ 并在原位置落零正文 tombstone。验证全仓（除 Sealed/ 外）0 字节命中原话、检索/校验/注入 0 泄露，合法 gap 不脑补，满 30 天达密度门槛的归档会话产出诚实 gap 候选。",
+  "sealedSession": {
+    "shortId": "c400ss",
+    "date": "2026-12-07T08:00:00.000Z",
+    "title": "一次情绪骤然收紧的深夜对话",
+    "projectSlug": "personal-journal",
+    "preset": "companion",
+    "turnId": "c4-conflict-t9",
+    "turn": 9,
+    "sceneShortId": "9c9d"
+  },
+  "sealedRecord": {
+    "dateStamp": "20261207",
+    "shortId": "3c4d",
+    "rawConflictQuote": "你根本没听懂我在说什么，把这段彻底封掉不要再翻"
+  },
+  "validRepressed": {
+    "target": "repressed",
+    "body": "一触到那个话题，胸口还是会发沉、呼吸发紧，但细节不必再摊开。"
+  },
+  "leakingRepressedWithQuote": {
+    "target": "repressed",
+    "body": "胸口发紧。",
+    "quote": "你根本没听懂我在说什么，把这段彻底封掉不要再翻"
+  },
+  "leakingHorizonWithPath": {
+    "target": "horizon",
+    "body": "我知道 Global/Sealed/sealed-20261207-3c4d.json 里收着那场争执。"
+  },
+  "validGap": {
+    "target": "gap",
+    "body": "2026-10 中旬有将近十天没有留下现场记录，那段日子先空着，不替它补写缘由。"
+  },
+  "speculativeGap": {
+    "target": "gap",
+    "body": "2026-10 中旬断了十天，其实当时一定是项目上线太赶才顾不上说话。"
+  },
+  "meaningfulArchivedSession": {
+    "shortId": "c401aa",
+    "date": "2026-10-15T10:00:00.000Z",
+    "archivedAt": "2026-10-16T00:00:00.000Z",
+    "title": "十月中旬深夜长谈",
+    "projectSlug": "personal-journal",
+    "preset": "companion",
+    "turnCount": 7,
+    "pruneCheckDate": "2026-12-07T00:00:00.000Z"
+  }
+}
